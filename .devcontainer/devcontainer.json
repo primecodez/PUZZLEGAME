@@ -1,0 +1,27 @@
+{
+  "name": "Jigsaw Puzzle Game",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
+  "forwardPorts": [5900, 6080],
+  "portsAttributes": {
+    "5900": {
+      "label": "VNC Server",
+      "onAutoForward": "notify"
+    },
+    "6080": {
+      "label": "noVNC Browser",
+      "onAutoForward": "notify"
+    }
+  },
+  "postStartCommand": "/start-vnc.sh",
+  "remoteUser": "codespace",
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-python.python",
+        "ms-python.debugpy"
+      ]
+    }
+  }
+}
